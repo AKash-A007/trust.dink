@@ -146,7 +146,12 @@ export interface TrustGraph {
 // ─────────────────────────────────────────────────────────────
 
 /** Actions that create audit log entries */
-export type AuditAction = 'verify' | 'score' | 'kill_switch' | 'trust_graph';
+export type AuditAction =
+  | 'verify'
+  | 'score'
+  | 'kill_switch'
+  | 'trust_graph'
+  | 'policy_validation';
 
 /** An immutable audit log entry — append-only, never modified */
 export interface AuditLogEntry {

@@ -9,6 +9,7 @@ import { GraphBuilderService } from './services/graph-builder.service';
 import { AuditLogService } from './services/audit-log.service';
 import { MarketDataService } from './services/market-data.service';
 import { ExchangeRateService } from './services/exchange-rate.service';
+import { TransactionPolicyService } from './services/transaction-policy.service';
 
 // Tools
 import { VerifyMandateTool } from './tools/verify-mandate.tool';
@@ -16,6 +17,7 @@ import { ScoreRiskTool } from './tools/score-risk.tool';
 import { BuildTrustGraphTool } from './tools/build-trust-graph.tool';
 import { KillSwitchTool } from './tools/kill-switch.tool';
 import { MarketContextTool } from './tools/market-context.tool';
+import { ValidateTransactionPolicyTool } from './tools/validate-transaction-policy.tool';
 
 // Resources
 import { ComplianceRulesResource } from './resources/compliance-rules.resource';
@@ -33,22 +35,27 @@ import { IncidentBriefPrompt } from './prompts/incident-brief.prompt';
     'TrustMesh Payment Compliance Firewall — cryptographic mandate verification, ' +
     'explainable risk scoring with live NSE/BFSI macro enrichment, interactive trust graph, ' +
     'and RBI MRM 2026-compliant human-in-the-loop kill switch.',
+
   controllers: [
-    // ── Tools ──────────────────────────────────────────────
+    // Tools
     VerifyMandateTool,
     ScoreRiskTool,
     BuildTrustGraphTool,
     KillSwitchTool,
     MarketContextTool,
-    // ── Resources ──────────────────────────────────────────
+    ValidateTransactionPolicyTool,
+
+    // Resources
     ComplianceRulesResource,
     FraudPatternsResource,
     AuditLogResource,
     MarketDataResource,
-    // ── Prompts ────────────────────────────────────────────
+
+    // Prompts
     ComplianceReportPrompt,
     IncidentBriefPrompt
   ],
+
   providers: [
     KeyStoreService,
     CryptoService,
@@ -57,8 +64,10 @@ import { IncidentBriefPrompt } from './prompts/incident-brief.prompt';
     GraphBuilderService,
     AuditLogService,
     MarketDataService,
-    ExchangeRateService
+    ExchangeRateService,
+    TransactionPolicyService
   ],
+
   exports: [
     KeyStoreService,
     CryptoService,
@@ -67,7 +76,8 @@ import { IncidentBriefPrompt } from './prompts/incident-brief.prompt';
     GraphBuilderService,
     AuditLogService,
     MarketDataService,
-    ExchangeRateService
+    ExchangeRateService,
+    TransactionPolicyService
   ]
 })
 export class TrustMeshModule {}
